@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12151c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Synapse">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ikon.jpg">
+<link rel="icon" href="ikon.jpg">
+<title>Gaben Synapse</title>
+<style>
+:root{--bg:#12151c;--card:#1c2029;--line:#2a303c;--text:#e8ecf2;--dim:#8b93a3;--acc:#b6ff3b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;
+padding:env(safe-area-inset-top) 0 calc(90px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 8px}
+h1{margin:0;font-size:1.25rem;letter-spacing:.5px}
+h1 span{color:var(--acc)}
+.tools button{background:none;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:6px 10px;margin-left:6px;font-size:.8rem}
+#banner{display:none;margin:8px 16px;padding:10px 12px;border:1px solid var(--acc);border-radius:10px;color:var(--acc);font-size:.9rem}
+#q{display:block;width:calc(100% - 32px);margin:8px 16px;padding:12px 14px;background:var(--card);border:1px solid var(--line);
+border-radius:12px;color:var(--text);font-size:1rem;outline:none}
+#q:focus,input:focus,textarea:focus{border-color:var(--acc)}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px}
+.chip{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);font-size:.85rem}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#12151c;font-weight:600}
+.item{margin:8px 16px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.item .txt{white-space:pre-wrap;word-break:break-word;line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:.78rem;color:var(--dim);align-items:center}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#empty{text-align:center;color:var(--dim);margin-top:40px}
+#fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;
+border:none;background:var(--acc);color:#12151c;font-size:2rem;font-weight:700;box-shadow:0 4px 16px rgba(182,255,59,.3)}
+#ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);align-items:flex-end;z-index:5}
+#ov.show{display:flex}
+#box{width:100%;background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+#box textarea,#box input{width:100%;margin-bottom:10px;padding:12px;background:var(--bg);border:1px solid var(--line);
+border-radius:10px;color:var(--text);font-size:1rem;font-family:inherit;outline:none}
+#box textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:8px}
+.row button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--text);font-size:1rem}
+#save{background:var(--acc)!important;color:#12151c!important;border-color:var(--acc)!important;font-weight:700}
+#del{color:#ff6b6b!important;display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Gaben <span>Synapse</span></h1>
+  <div class="tools">
+    <button id="exp">Export</button>
+    <button id="imp">Import</button>
+  </div>
+</header>
+<div id="banner"></div>
+<input id="q" type="search" placeholder="Keresés…" autocomplete="off">
+<div id="chips"></div>
+<div id="list"></div>
+<div id="empty" style="display:none">Még nincs találat.</div>
+<button id="fab" aria-label="Új ötlet">+</button>
+
+<div id="ov">
+  <div id="box">
+    <textarea id="f-text" placeholder="Ötlet…"></textarea>
+    <input id="f-cat" list="cats" placeholder="Kategória (újat is írhatsz)">
+    <datalist id="cats"></datalist>
+    <input id="f-who" placeholder="Kinek (nem kötelező)">
+    <div class="row">
+      <button id="cancel">Mégse</button>
+      <button id="del">Törlés</button>
+      <button id="save">Mentés</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="file" accept="application/json,.json" style="display:none">
+<script src="app.js"></script>
+</body>
+</html>
